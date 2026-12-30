@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexVault - Smart Investments</title>
+  <link rel="stylesheet" href="style.css">
+<style>
+  /* Background image enhancements */
+  .card.scroll-reveal {
+    position: relative;
+    overflow: hidden;
+  }
+  .card.scroll-reveal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    filter: brightness(0.4);
+    z-index: 0;
+  }
+  .card.scroll-reveal > * {
+    position: relative;
+    z-index: 1;
+  }
+  .card.scroll-reveal:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .hero, .cta-section {
+    position: relative;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ========== ANIMATED PARTICLES ========== -->
+  <div class="particles-container" id="particles"></div>
+
+  <!-- ========== SIDEBAR OVERLAY ========== -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- ========== RIGHT SIDEBAR ========== -->
+  <aside class="right-sidebar" id="rightSidebar">
+    <div class="sidebar-section">
+      <h3>Quick Actions</h3>
+      <a href="create-account.html" class="sidebar-link">
+        <div class="icon">👤</div>
+        <div>
+          <div class="text">Create Account</div>
+          <div class="subtext">Join ApexVault today</div>
+        </div>
+      </a>
+      <a href="about.html" class="sidebar-link">
+        <div class="icon">ℹ️</div>
+        <div>
+          <div class="text">About Us</div>
+          <div class="subtext">Learn our story</div>
+        </div>
+      </a>
+      <a href="contact.html" class="sidebar-link">
+        <div class="icon">📧</div>
+        <div>
+          <div class="text">Contact Us</div>
+          <div class="subtext">Get in touch</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Navigation</h3>
+      <a href="index.html" class="sidebar-link">
+        <div class="icon">🏠</div>
+        <div>
+          <div class="text">Home</div>
+          <div class="subtext">Back to main page</div>
+        </div>
+      </a>
+      <a href="dashboard.html" class="sidebar-link">
+        <div class="icon">📊</div>
+        <div>
+          <div class="text">Dashboard</div>
+          <div class="subtext">View your portfolio</div>
+        </div>
+      </a>
+      <a href="service.html" class="sidebar-link">
+        <div class="icon">🎯</div>
+        <div>
+          <div class="text">Services</div>
+          <div class="subtext">Explore investments</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-cta">
+      <h4>Need Help?</h4>
+      <p>Our support team is available 24/7 to assist you.</p>
+      <button onclick="window.location.href='contact.html'">Contact Support</button>
+    </div>
+  </aside>
+
+  <!-- ========== SIDEBAR TOGGLE BUTTON ========== -->
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="logo" onclick="window.location.href='index.html'">🔥 ApexVault</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-btn" onclick="window.location.href='login.html'">Login</button>
+    </div>
+  </nav>
+  
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home" style="background-image: linear-gradient(rgba(5,10,25,0.82), rgba(5,10,25,0.90)), url('images/hero-bg.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div class="hero-content">
+      <div class="hero-tag fade-in">🚀 Next-Gen Investment Platform</div>
+      <h1 class="fade-in fade-in-delay-1">Invest Smarter.<br>Build <span>Wealth Faster.</span></h1>
+      <p class="fade-in fade-in-delay-2">ApexVault combines cutting-edge analytics with expert portfolio management to help you grow your wealth with confidence.</p>
+      <div class="hero-buttons fade-in fade-in-delay-3">
+        <button class="btn-primary" onclick="window.location.href='create-account.html'">Start Investing</button>
+        <button class="btn-secondary" onclick="window.location.href='dashboard.html'">View Dashboard</button>
+      </div>
+    </div>
+  </section> 
+  <section class="trust-bar fade-in">
+  <p>Trusted by investors worldwide</p>
+  <div class="trust-logos">
+    <div class="trust-item"><i class="fas fa-shield-alt"></i><span>256-bit SSL</span></div>
+    <div class="trust-item"><i class="fas fa-lock"></i><span>Bank-Grade</span></div>
+    <div class="trust-item"><i class="fas fa-user-shield"></i><span>KYC Verified</span></div>
+    <div class="trust-item"><i class="fas fa-globe"></i><span>150+ Countries</span></div>
+    <div class="trust-item"><i class="fas fa-headset"></i><span>24/7 Support</span></div>
+  </div>
+  </section>
+  <!-- TOP MARKET TICKER -->
+<div class="market-ticker-wrap">
+  <div class="market-ticker" id="topTicker">
+    <!-- Items duplicated by JS for seamless loop -->
+    <div class="ticker-item"><span class="coin">BTC</span><span class="price">$67,420.00</span><span class="change up">+2.4%</span></div>
+    <div class="ticker-item"><span class="coin">ETH</span><span class="price">$3,520.00</span><span class="change up">+1.8%</span></div>
+    <div class="ticker-item"><span class="coin">USDT</span><span class="price">$1.00</span><span class="change up">+0.01%</span></div>
+    <div class="ticker-item"><span class="coin">BNB</span><span class="price">$585.00</span><span class="change down">-0.5%</span></div>
+    <div class="ticker-item"><span class="coin">SOL</span><span class="price">$142.00</span><span class="change up">+5.2%</span></div>
+    <div class="ticker-item"><span class="coin">XRP</span><span class="price">$0.62</span><span class="change down">-1.2%</span></div>
+    <div class="ticker-item"><span class="coin">ADA</span><span class="price">$0.45</span><span class="change up">+3.1%</span></div>
+    <div class="ticker-item"><span class="coin">DOGE</span><span class="price">$0.13</span><span class="change up">+8.4%</span></div>
+  </div>
+</div>
+  <!-- ========== STATS BAR ========== -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item scroll-reveal">
+        <h3>$2.4B+</h3>
+        <p>Assets Under Management</p>
+      </div>
+      <div class="stat-item scroll-reveal">
+        <h3>10M+</h3>
+        <p>Active Investors</p>
+      </div>
+      <div class="stat-item scroll-reveal">
+        <h3>50%</h3>
+        <p>Average Annual Return</p>
+      </div>
+      <div class="stat-item scroll-reveal">
+        <h3>99.9%</h3>
+        <p>Platform Uptime</p>
+      </div>
+    </div>
+  </div>
+  <!-- ========== INVESTMENT PLANS ========== -->
+  <section class="section" id="plans">
+    <div class="section-header scroll-reveal">
+      <div class="section-label">Pricing</div>
+      <h2>Investment Plans</h2>
+      <p>Choose a plan that fits your goals. Earn daily returns with full capital protection.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card plan-card scroll-reveal">
+        <div class="plan-badge">Popular</div>
+        <h3>Startup</h3>
+        <div class="plan-price">$100 <span>min</span></div>
+        <div class="plan-return">10% <span>profit</span></div>
+        <div class="plan-duration">24 Hours</div>
+        <ul class="plan-features">
+          <li>✓ Daily payout</li>
+          <li>✓ Capital returned</li>
+          <li>✓ Instant withdrawal</li>
+        </ul>
+        <button class="btn-primary" onclick="window.location.href='create-account.html'">Get Started</button>
+      </div>
+      <div class="card plan-card scroll-reveal">
+        <div class="plan-badge" style="background: var(--accent);">Best Value</div>
+        <h3>Pro</h3>
+        <div class="plan-price">$1,000 <span>min</span></div>
+        <div class="plan-return">20% <span>profit</span></div>
+        <div class="plan-duration">48 Hours</div>
+        <ul class="plan-features">
+          <li>✓ Daily payout</li>
+          <li>✓ Capital returned</li>
+          <li>✓ Instant withdrawal</li>
+          <li>✓ Priority support</li>
+        </ul>
+        <button class="btn-primary" onclick="window.location.href='create-account.html'">Get Started</button>
+      </div>
+      <div class="card plan-card scroll-reveal">
+        <div class="plan-badge" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">Premium</div>
+        <h3>Ultimate</h3>
+        <div class="plan-price">$5,000 <span>min</span></div>
+        <div class="plan-return">40% <span>profit</span></div>
+        <div class="plan-duration">72 Hours</div>
+        <ul class="plan-features">
+          <li>✓ Daily payout</li>
+          <li>✓ Capital returned</li>
+          <li>✓ Instant withdrawal</li>
+          <li>✓ VIP support</li>
+          <li>✓ Bonus rewards</li>
+        </ul>
+        <button class="btn-primary" onclick="window.location.href='create-account.html'">Get Started</button>
+      </div>
+    </div>
+                                                          </section>
+  <!-- ========== SERVICES ========== -->
+  <section class="section" id="services">
+    <div class="section-header scroll-reveal">
+      <div class="section-label">What We Offer</div>
+      <h2>Our Investment Services</h2>
+      <p>Tailored solutions designed to maximize your returns while minimizing risk.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card scroll-reveal" style="background-image: linear-gradient(rgba(15,23,42,0.93), rgba(15,23,42,0.88)), url('images/stocks.jpg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08);">
+        <div class="card-icon">📈</div>
+        <h3>Stock Portfolio</h3>
+        <p>Curated stock selections across diverse sectors. Our AI-powered analysis identifies high-growth opportunities.</p>
+      </div>
+      <div class="card scroll-reveal" style="background-image: linear-gradient(rgba(15,23,42,0.93), rgba(15,23,42,0.88)), url('images/realestate.jpg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08);">
+        <div class="card-icon">🏠</div>
+        <h3>Real Estate</h3>
+        <p>Invest in premium real estate properties with fractional ownership. Start with as little as $500.</p>
+      </div>
+      <div class="card scroll-reveal" style="background-image: linear-gradient(rgba(15,23,42,0.93), rgba(15,23,42,0.88)), url('images/crypto.jpg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08);">
+        <div class="card-icon">₿</div>
+        <h3>Cryptocurrency</h3>
+        <p>Secure crypto trading with cold storage protection. Access Bitcoin, Ethereum, and 50+ altcoins.</p>
+      </div>
+      <div class="card scroll-reveal" style="background-image: linear-gradient(rgba(15,23,42,0.93), rgba(15,23,42,0.88)), url('images/funds.jpg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08);">
+        <div class="card-icon">📊</div>
+        <h3>Mutual Funds</h3>
+        <p>Diversified fund options managed by top-tier fund managers. Low fees, high transparency.</p>
+      </div>
+      <div class="card scroll-reveal" style="background-image: linear-gradient(rgba(15,23,42,0.93), rgba(15,23,42,0.88)), url('images/retirement.jpg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08);">
+        <div class="card-icon">🛡️</div>
+        <h3>Retirement Plans</h3>
+        <p>Tax-advantaged retirement accounts. 401(k) rollovers, IRAs, and pension planning made simple.</p>
+      </div>
+      <div class="card scroll-reveal" style="background-image: linear-gradient(rgba(15,23,42,0.93), rgba(15,23,42,0.88)), url('images/robo.jpg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08);">
+        <div class="card-icon">🤖</div>
+        <h3>Robo-Advisor</h3>
+        <p>Automated portfolio management that rebalances and optimizes based on market conditions 24/7.</p>
+      </div>
+    </div>
+  </section>
+    <!-- ========== HOW IT WORKS ========== -->
+  <section class="section" id="how-it-works">
+    <div class="section-header scroll-reveal">
+      <div class="section-label">Process</div>
+      <h2>How It Works</h2>
+      <p>Start earning in 4 simple steps. No experience needed.</p>
+    </div>
+    <div class="cards-grid steps-grid">
+      <div class="card step-card scroll-reveal">
+        <div class="step-number">01</div>
+        <div class="card-icon">👤</div>
+        <h3>Create Account</h3>
+        <p>Sign up in seconds with your email. Verify and get instant access to your dashboard.</p>
+      </div>
+      <div class="card step-card scroll-reveal">
+        <div class="step-number">02</div>
+        <div class="card-icon">💰</div>
+        <h3>Deposit Funds</h3>
+        <p>Add money via crypto (USDT BEP20/TRC20). Minimum deposit starts at just $100.</p>
+      </div>
+      <div class="card step-card scroll-reveal">
+        <div class="step-number">03</div>
+        <div class="card-icon">📈</div>
+        <h3>Invest & Earn</h3>
+        <p>Pick a plan and watch your money grow. Earn daily returns automatically.</p>
+      </div>
+      <div class="card step-card scroll-reveal">
+        <div class="step-number">04</div>
+        <div class="card-icon">💸</div>
+        <h3>Withdraw</h3>
+        <p>Request a withdrawal anytime. Funds sent to your wallet within 24 hours.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ========== WHY CHOOSE US ========== -->
+  <section class="section" id="why-us">
+    <div class="section-header scroll-reveal">
+      <div class="section-label">Benefits</div>
+      <h2>Why Choose ApexVault</h2>
+      <p>Trusted by thousands of investors worldwide.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card scroll-reveal">
+        <div class="card-icon">🔒</div>
+        <h3>Secure Platform</h3>
+        <p>256-bit SSL encryption, cold storage for crypto, and 2FA protection on every account.</p>
+      </div>
+      <div class="card scroll-reveal">
+        <div class="card-icon">⚡</div>
+        <h3>Fast Withdrawals</h3>
+        <p>Withdraw your earnings anytime. Most requests processed within 24 hours.</p>
+      </div>
+      <div class="card scroll-reveal">
+        <div class="card-icon">📞</div>
+        <h3>24/7 Support</h3>
+        <p>Our team is always online. Get help via chat, email, or ticket system.</p>
+      </div>
+      <div class="card scroll-reveal">
+        <div class="card-icon">📊</div>
+        <h3>Real-Time Analytics</h3>
+        <p>Track your portfolio growth, transaction history, and earnings in real time.</p>
+      </div>
+      <div class="card scroll-reveal">
+        <div class="card-icon">🛡️</div>
+        <h3>Capital Protection</h3>
+        <p>Your initial investment is always returned at the end of the plan period.</p>
+      </div>
+      <div class="card scroll-reveal">
+        <div class="card-icon">🌍</div>
+        <h3>Global Access</h3>
+        <p>Invest from anywhere in the world. No regional restrictions.</p>
+      </div>
+    </div>
+  </section>
+    <!-- ========== TESTIMONIALS ========== -->
+  <section class="section" id="testimonials">
+    <div class="section-header scroll-reveal">
+      <div class="section-label">Reviews</div>
+      <h2>What Investors Say</h2>
+      <p>Real stories from real members of our community.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card testimonial-card scroll-reveal">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"I started with $1,000 on the Pro plan. In 48 hours I had my capital back plus $200 profit. Withdrawal was instant. Highly recommended!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div>
+            <div class="author-name">James M.</div>
+            <div class="author-title">Pro Investor</div>
+          </div>
+        </div>
+      </div>
+      <div class="card testimonial-card scroll-reveal">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"ApexVault changed my life. I was skeptical at first, but after my first withdrawal hit my wallet in 6 hours, I knew this was real."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SK</div>
+          <div>
+            <div class="author-name">Sarah K.</div>
+            <div class="author-title">Ultimate Member</div>
+          </div>
+        </div>
+      </div>
+      <div class="card testimonial-card scroll-reveal">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"The dashboard is clean, deposits are easy, and the support team actually responds. Best investment platform I've used in 2026."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DA</div>
+          <div>
+            <div class="author-name">David A.</div>
+            <div class="author-title">Startup Member</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- ========== FAQ ========== -->
+  <section class="section" id="faq">
+    <div class="section-header scroll-reveal">
+      <div class="section-label">FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know before getting started.</p>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item scroll-reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What is the minimum deposit?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">The minimum deposit is $100 for the Startup plan, $1,000 for Pro, and $5,000 for Ultimate.</div>
+      </div>
+      <div class="faq-item scroll-reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How long before I can withdraw?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">You can request a withdrawal at any time. However, investment profits are released when your plan matures (24h, 48h, or 72h).</div>
+      </div>
+      <div class="faq-item scroll-reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Is my capital safe?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Yes. Your initial deposit is returned in full at the end of the investment period. Profits are paid on top of your capital.</div>
+      </div>
+      <div class="faq-item scroll-reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What payment methods do you accept?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">We currently accept USDT (BEP20 and TRC20). More payment options will be added soon.</div>
+      </div>
+      <div class="faq-item scroll-reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I contact support?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">You can reach our 24/7 support team via the Contact page, live chat, or email at support@apexvault.com or +44 7393 659737.</div>
+      </div>
+    </div>
+            <!-- ========== TRUST BADGES ========== -->
+  <section class="trust-section">
+    <div class="trust-inner scroll-reveal">
+      <div class="trust-item">
+        <div class="trust-icon">🔒</div>
+        <p>SSL Secured</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🛡️</div>
+        <p>DDoS Protected</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">⚡</div>
+        <p>Fast Payouts</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">👁️</div>
+        <p>24/7 Monitoring</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">📱</div>
+        <p>Mobile Ready</p>
+      </div>
+    </div>
+  </section>
+    </section> 
+    <!-- ========== UK LOCATION ========== -->
+  <section class="uk-section">
+    <div class="section-header scroll-reveal">
+      <div class="section-label">Our Base</div>
+      <h2>Registered in the United Kingdom</h2>
+      <p>ApexVault is proudly headquartered and regulated in the UK, ensuring the highest standards of financial security and compliance.</p>
+    </div>
+    <div class="scroll-reveal">
+      <div class="uk-badge-large">
+        <span class="flag">🇬🇧</span>
+        <div>
+          <div class="text">United Kingdom</div>
+          <div class="sub">London, England</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+  <div class="stats-row fade-in">
+    <div class="stat-box"><h2 class="counter" data-target="10000000">0</h2><p>Active Investors</p></div>
+    <div class="stat-box"><h2 class="counter" data-target="2.4">0</h2><p>$ billions Managed</p></div>
+    <div class="stat-box"><h2 class="counter" data-target="150">0</h2><p>Countries Served</p></div>
+    <div class="stat-box"><h2 class="counter" data-target="99">0</h2><p>% Uptime</p></div>
+  </div>
+  </section>
+  <!-- LIVE MARKET CHART SECTION -->
+<section class="market-section">
+  <h2>Live Market Overview</h2>
+  <p>Track real-time crypto prices and trends directly on ApexVault.</p>
+  <div class="market-iframe-wrap">
+    <iframe 
+      src="https://www.tradingview-widget.com/embed-widget/crypto-mkt-screener/?locale=en#%7B%22width%22%3A%22100%25%22%2C%22height%22%3A%22490%22%2C%22defaultColumn%22%3A%22overview%22%2C%22screener_type%22%3A%22crypto_mkt%22%2C%22displayCurrency%22%3A%22USD%22%2C%22colorTheme%22%3A%22dark%22%2C%22market%22%3A%22crypto%22%2C%22enableScrolling%22%3Atrue%2C%22utm_source%22%3A%22apexvault.com%22%2C%22utm_medium%22%3A%22widget%22%2C%22utm_campaign%22%3A%22cryptomktscreener%22%7D"
+      width="100%" 
+      height="490" 
+      frameborder="0" 
+      style="border:0;"
+      title="Live Crypto Market">
+    </iframe>
+  </div>
+</section>
+
+<!-- BOTTOM MARKET TICKER -->
+<div class="market-ticker-wrap">
+  <div class="market-ticker" id="bottomTicker">
+    <div class="ticker-item"><span class="coin">BTC</span><span class="price">$67,420.00</span><span class="change up">+2.4%</span></div>
+    <div class="ticker-item"><span class="coin">ETH</span><span class="price">$3,520.00</span><span class="change up">+1.8%</span></div>
+    <div class="ticker-item"><span class="coin">USDT</span><span class="price">$1.00</span><span class="change up">+0.01%</span></div>
+    <div class="ticker-item"><span class="coin">BNB</span><span class="price">$585.00</span><span class="change down">-0.5%</span></div>
+    <div class="ticker-item"><span class="coin">SOL</span><span class="price">$142.00</span><span class="change up">+5.2%</span></div>
+    <div class="ticker-item"><span class="coin">XRP</span><span class="price">$0.62</span><span class="change down">-1.2%</span></div>
+    <div class="ticker-item"><span class="coin">ADA</span><span class="price">$0.45</span><span class="change up">+3.1%</span></div>
+    <div class="ticker-item"><span class="coin">DOGE</span><span class="price">$0.13</span><span class="change up">+8.4%</span></div>
+  </div>                                                                                        </div>
+                                                          
+  <!-- ========== CTA ========== -->
+  <section class="cta-section" style="background-image: linear-gradient(rgba(8,12,30,0.88), rgba(8,12,30,0.94)), url('images/cta-bg.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div class="cta-inner scroll-reveal">
+      <h2>Ready to Grow Your Wealth?</h2>
+      <p>Join thousands of investors who trust ApexVault to manage their financial future. Start with as little as $100.</p>
+      <button class="btn-primary" onclick="window.location.href='create-account.html'">Create Free Account</button>
+    </div>
+  </section>
+  <section class="live-feed-section fade-in">
+  <h3>Live Platform Activity</h3>
+  <div class="live-feed" id="liveFeed">
+  </div>
+  </section>
+  <section class="section" style="text-align:center;">
+  <h2 class="section-title fade-in">Trade Anywhere</h2>
+  <p class="section-subtitle fade-in">Download the ApexVault app for iOS and Android.</p>
+  <div class="app-badges fade-in">
+    <a href="#" class="app-badge">
+      <i class="fab fa-apple"></i>
+      <div><small>Download on the</small><strong>App Store</strong></div>
+    </a>
+    <a href="#" class="app-badge">
+      <i class="fab fa-google-play"></i>
+      <div><small>Get it on</small><strong>Google Play</strong></div>
+    </a>
+  </div>
+  </section>
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">🔥 ApexVault</div>
+        <p>Empowering investors with intelligent tools, expert insights, and a secure platform to build lasting wealth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="career.html">Careers</a>
+        <a href="press.html">Press</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="contact.html">Help Center</a>
+        <a href="market.html">Market Data</a>
+        <a href="api.html">API Docs</a>
+        <a href="security.html">Security</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="cookie.html">Cookie Policy</a>
+        <a href="disclosure.html">Disclosures</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 ApexVault. All rights reserved. Investment products are not FDIC insured.
+    </div>
+  </footer>
+   <!-- ========== FLOATING CONTACT ========== -->
+  <div class="floating-contacts">
+    <a href="mailto:support@apexvault.com" class="float-btn email-btn" title="Email Us">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+    </a>
+    <a href="https://wa.me/447393659737" target="_blank" class="float-btn whatsapp-btn glow-pulse" title="WhatsApp +44 7393 659737">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+  </div>
+  
+
+<script>
+// ========== APEXVAULT HOMEPAGE SCRIPT ==========
+// No database code needed here
+
+// ========== SIDEBAR TOGGLE ==========
+function toggleSidebar() {
+  const sidebar = document.getElementById('rightSidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const toggle = document.getElementById('sidebarToggle');
+  
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('open');
+  toggle.classList.toggle('active');
+  
+  toggle.textContent = sidebar.classList.contains('open') ? '✕' : '☰';
+}
+  // Duplicate ticker items for seamless infinite loop
+  ['topTicker', 'bottomTicker'].forEach(id => {
+    const ticker = document.getElementById(id);
+    if (ticker) {
+      ticker.innerHTML += ticker.innerHTML;
+    }
+  });
+  
+// ========== FLOATING PARTICLES ==========
+function createParticles() {
+  const container = document.getElementById('particles');
+  if (!container) return;
+  
+  const particleCount = 30;
+  
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    
+    const size = Math.random() * 4 + 2;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    particle.style.animationDelay = (Math.random() * 10) + 's';
+    particle.style.opacity = Math.random() * 0.5 + 0.2;
+    
+    container.appendChild(particle);
+  }
+}
+
+// ========== SCROLL REVEAL ANIMATIONS ==========
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.scroll-reveal, .stat-item, .card').forEach(el => {
+    observer.observe(el);
+  });
+}
+
+// ========== NAVBAR SCROLL EFFECT ==========
+function initNavbarScroll() {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+}
+
+// ========== COUNTER ANIMATION ==========
+function animateCounters() {
+  const counters = document.querySelectorAll('.stat-item h3');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const target = entry.target;
+        const text = target.textContent;
+        const numMatch = text.match(/[\d.]+/);
+        if (numMatch) {
+          const num = parseFloat(numMatch[0]);
+          const suffix = text.replace(numMatch[0], '');
+          animateNumber(target, 0, num, 1500, suffix);
+        }
+        observer.unobserve(target);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  counters.forEach(counter => observer.observe(counter));
+}
+
+function animateNumber(element, start, end, duration, suffix) {
+  const startTime = performance.now();
+  const isDecimal = end % 1 !== 0;
+  
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = start + (end - start) * eased;
+    
+    element.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+    
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+  
+  requestAnimationFrame(update);
+}
+// ========== FAQ TOGGLE ==========
+window.toggleFaq = function(el) {
+  const item = el.parentElement;
+  const answer = item.querySelector('.faq-answer');
+  const icon = item.querySelector('.faq-icon');
+  const isOpen = answer.style.maxHeight;
+  
+  document.querySelectorAll('.faq-answer').forEach(a => a.style.maxHeight = null);
+  document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+  
+  if (!isOpen) {
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+    icon.textContent = '−';
+  }
+};
+const names = [
+  'Alex M.', 'Sarah K.', 'James L.', 'Maria G.', 'David R.', 'Emma T.', 'Ryan B.', 'Lisa W.',
+  'John D.', 'Sophie N.', 'Michael C.', 'Olivia H.', 'Daniel P.', 'Chloe A.', 'Matthew F.', 'Grace J.',
+  'Andrew S.', 'Zoe W.', 'Christopher B.', 'Mia V.', 'Joshua K.', 'Lily X.', 'Joseph Y.', 'Hannah Z.',
+  'Kevin Q.', 'Abigail R.', 'Brian T.', 'Madison U.', 'Jason I.', 'Ella O.', 'Justin G.', 'Avery E.',
+  'Tyler N.', 'Sofia M.', 'Brandon L.', 'Victoria K.', 'Aaron J.', 'Scarlett H.', 'Eric G.', 'Aria F.',
+  'Stephen D.', 'Layla C.', 'Dylan B.', 'Zoey A.', 'Adam V.', 'Nora W.', 'Nathan T.', 'Camila S.',
+  'Samuel R.', 'Riley Q.', 'Patrick P.', 'Stella O.', 'Benjamin N.', 'Lucy M.', 'Jack L.', 'Paisley K.',
+  'Henry J.', 'Penelope I.', 'Owen H.', 'Natalie G.', 'Gabriel F.', 'Ruby E.', 'Caleb D.', 'Eva C.',
+  'Zachary B.', 'Claire A.', 'Christian Z.', 'Violet Y.', 'Jonathan X.', 'Aubrey W.', 'Isaiah V.', 'Genesis U.',
+  'Charles T.', 'Bella S.', 'Thomas R.', 'Skylar Q.', 'Robert P.', 'Savannah O.', 'Elijah N.', 'Allison M.',
+  'Luke L.', 'Brooklyn K.', 'Anthony J.', 'Naomi I.', 'Isaac H.', 'Alice G.', 'Leo F.', 'Hailey E.',
+  'Julian D.', 'Samantha C.', 'Connor B.', 'Maya A.', 'Dominic Z.', 'Eleanor Y.', 'Adrian X.', 'Gabriella W.',
+  'Hunter V.', 'masoud U.', 'Cameron T.', 'Addison S.', 'Jordan R.', 'Luna Q.', 'Ian P.', 'Leah O.'
+];
+const actions = [
+  { type: 'deposit', text: 'deposited', min: 500, max: 5000 },
+  { type: 'withdraw', text: 'withdrew', min: 200, max: 2000 },
+  { type: 'deposit', text: 'invested', min: 1000, max: 10000 }
+];
+
+function addFeedItem() {
+  const feed = document.getElementById('liveFeed');
+  const name = names[Math.floor(Math.random() * names.length)];
+  const action = actions[Math.floor(Math.random() * actions.length)];
+  const amount = (Math.random() * (action.max - action.min) + action.min).toFixed(2);
+  
+  const div = document.createElement('div');
+  div.className = 'feed-item';
+  div.innerHTML = `<span class="feed-user">${name} ${action.text}</span><span class="feed-amount ${action.type}">$${amount}</span>`;
+  
+  feed.insertBefore(div, feed.firstChild);
+  if (feed.children.length > 5) feed.removeChild(feed.lastChild);
+}
+
+// Initial fill
+for (let i = 0; i < 5; i++) addFeedItem();
+// Add new item every 4 seconds
+setInterval(addFeedItem, 4000);
+// Animated counters
+const counters = document.querySelectorAll('.counter');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counter = entry.target;
+      const target = +counter.getAttribute('data-target');
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      let current = 0;
+      const update = () => {
+        current += increment;
+        if (current < target) {
+          counter.textContent = Math.floor(current).toLocaleString();
+          requestAnimationFrame(update);
+        } else {
+          counter.textContent = target.toLocaleString() + (target === 99 ? '' : '+');
+        }
+      };
+      update();
+      observer.unobserve(counter);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => observer.observe(c));
+  
+// ========== START EVERYTHING ==========
+document.addEventListener('DOMContentLoaded', () => {
+  createParticles();
+  initScrollAnimations();
+  initNavbarScroll();
+  animateCounters();
+});
+
+</script>
+</body>
+  </html>
