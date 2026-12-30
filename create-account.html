@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - ApexVault</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- ===== GOOGLE FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0a0e1a;
+      --bg-card: #112240;
+      --border: #233554;
+      --accent: #64ffda;
+      --gradient-start: #00d4aa;
+      --gradient-end: #00a8e8;
+      --text-muted: #8892b0;
+      --text-light: #ccd6f6;
+      --text-white: #ffffff;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== FONT FAMILY + BOLD EVERYTHING ===== */
+    body, p, span, a, li, div, button, input, textarea, label, small, strong, em, b, i, u, td, th, figcaption, blockquote, cite, dfn, abbr, q, sub, sup, mark, ins, del, time, data {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+      font-weight: 700 !important;
+    }
+    h1, h2, h3, h4, h5, h6,
+    .logo, .signup-container h2,
+    .btn-primary, .toggle-password,
+    .status.success-text, .login-link a,
+    .terms a {
+      font-family: 'Montserrat', 'Inter', sans-serif !important;
+      font-weight: 800 !important;
+    }
+    /* Form labels and muted text */
+    .form-group label, .subtitle, .login-link,
+    .terms, .error-text, .status.error,
+    .form-group input::placeholder {
+      font-family: 'Inter', 'Segoe UI', sans-serif !important;
+      font-weight: 600 !important;
+    }
+    /* Headings extra bold */
+    .logo, .signup-container h2, .btn-primary,
+    .status.success-text {
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 800 !important;
+    }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .particles-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-up linear infinite;
+    }
+
+    @keyframes float-up {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .signup-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo-link {
+      text-align: center;
+      margin-bottom: 32px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 800 !important;
+    }
+
+    .signup-container h2 {
+      color: var(--text-white);
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 8px;
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 800 !important;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      width: 100%;
+      padding: 14px 50px 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-deep);
+      color: var(--text-white);
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    .password-wrapper input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+    }
+
+    .password-wrapper input::placeholder {
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    /* ===== EYE ICON BUTTON ===== */
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 4px 8px;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 800 !important;
+    }
+
+    .toggle-password:hover {
+      color: var(--accent);
+    }
+
+    .form-group input:not(.password-wrapper input) {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-deep);
+      color: var(--text-white);
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    .form-group input:not(.password-wrapper input):focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+    }
+
+    .form-group input:not(.password-wrapper input)::placeholder {
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    .input-error {
+      border-color: var(--danger) !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 6px;
+      display: none;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    .error-text.show {
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+      color: var(--bg-deep);
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: 8px;
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 800 !important;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 24px 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .divider span {
+      padding: 0 16px;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    .login-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 800 !important;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== SUCCESS MESSAGE ========== */
+    .status {
+      margin-top: 20px;
+      text-align: center;
+      display: none;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.success {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 170, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 18px 24px;
+    }
+
+    .status.success-text {
+      color: var(--success);
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 800 !important;
+    }
+
+    .status.error {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--danger);
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .loading {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--bg-deep);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .terms {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+    }
+
+    .terms a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 800 !important;
+    }
+  </style>
+  <base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+  <div class="particles-container" id="particles"></div>
+
+  <div class="signup-container">
+    <a href="index.html" class="logo-link">
+      <div class="logo">ApexVault</div>
+    </a>
+
+    <h2>Create Your Account</h2>
+    <p class="subtitle">Start your investment journey today</p>
+
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+        <div class="error-text" id="emailError">Please enter a valid email address</div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+1 234 567 8900">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" placeholder="Create a strong password (min 6 chars)" required>
+          <button type="button" class="toggle-password" onclick="togglePassword('password', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+          <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="error-text" id="passwordError">Passwords do not match</div>
+      </div>
+
+      <button type="submit" class="btn-primary" id="submitBtn">
+        Create Account
+      </button>
+    </form>
+
+    <div id="status" class="status"></div>
+
+    <div class="divider"><span>or</span></div>
+
+    <p class="login-link">
+      Already have an account? <a href="login.html">Log in</a>
+    </p>
+
+    <p class="terms">
+      By creating an account, you agree to our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.
+    </p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBt77e2QQCtOyCVCupw-6jIJ8MVyHf3UKY",
+      authDomain: "apexvault-eea2a.firebaseapp.com",
+      databaseURL: "https://apexvault-eea2a-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "apexvault-eea2a",
+      storageBucket: "apexvault-eea2a.firebasestorage.app",
+      messagingSenderId: "153560225073",
+      appId: "1:153560225073:web:10fcd76eb82cebd8f18c10",
+      measurementId: "G-E5QQK8RBTN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const refCode = urlParams.get('ref');
+    if (refCode) {
+      sessionStorage.setItem('apexvault_ref', refCode);
+    }
+
+    window.togglePassword = function(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+      }
+    };
+
+    function isValidEmail(email) {
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      return emailRegex.test(email);
+    }
+
+    function showFieldError(inputId, errorId, show) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(errorId);
+      if (show) {
+        input.classList.add('input-error');
+        error.classList.add('show');
+      } else {
+        input.classList.remove('input-error');
+        error.classList.remove('show');
+      }
+    }
+
+    document.getElementById('email').addEventListener('blur', function() {
+      const email = this.value.trim();
+      if (email && !isValidEmail(email)) {
+        showFieldError('email', 'emailError', true);
+      } else {
+        showFieldError('email', 'emailError', false);
+      }
+    });
+
+    document.getElementById('email').addEventListener('input', function() {
+      showFieldError('email', 'emailError', false);
+    });
+
+    document.getElementById('confirmPassword').addEventListener('input', function() {
+      const password = document.getElementById('password').value;
+      const confirmPassword = this.value;
+      if (confirmPassword && password !== confirmPassword) {
+        showFieldError('confirmPassword', 'passwordError', true);
+      } else {
+        showFieldError('confirmPassword', 'passwordError', false);
+      }
+    });
+
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 25; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.width = (Math.random() * 3 + 2) + 'px';
+        p.style.height = p.style.width;
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 8 + 12) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        container.appendChild(p);
+      }
+    }
+    createParticles();
+
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const status = document.getElementById('status');
+      const btn = document.getElementById('submitBtn');
+
+      if (!isValidEmail(email)) {
+        showFieldError('email', 'emailError', true);
+        status.className = 'status error show';
+        status.textContent = 'Please enter a valid email address';
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showFieldError('confirmPassword', 'passwordError', true);
+        status.className = 'status error show';
+        status.textContent = 'Passwords do not match';
+        return;
+      }
+
+      if (password.length < 6) {
+        status.className = 'status error show';
+        status.textContent = 'Password must be at least 6 characters';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading"></span> Creating account...';
+      status.className = '';
+      status.textContent = '';
+
+      try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const firebaseUser = userCredential.user;
+        const userId = firebaseUser.uid;
+
+        const userData = {
+          fullName: fullName,
+          email: email,
+          phone: phone,
+          balance: 0,
+          totalInvested: 0,
+          totalProfit: 0,
+          referralEarnings: 0,
+          referredBy: sessionStorage.getItem('apexvault_ref') || null,
+          createdAt: new Date().toISOString(),
+          status: 'active'
+        };
+
+        await set(ref(db, 'users/' + userId), userData);
+
+        sessionStorage.setItem('apexvault_user', JSON.stringify({
+          uid: userId,
+          email: email,
+          fullName: fullName
+        }));
+
+        status.className = 'status success show';
+        status.innerHTML = '<div class="success-text">Account Created</div>';
+
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1500);
+
+      } catch (error) {
+        let friendlyMessage = error.message;
+        if (error.code === 'auth/email-already-in-use') {
+          friendlyMessage = 'This email is already registered';
+        } else if (error.code === 'auth/invalid-email') {
+          friendlyMessage = 'Invalid email address';
+        } else if (error.code === 'auth/weak-password') {
+          friendlyMessage = 'Password is too weak. Use at least 6 characters';
+        } else if (error.code === 'auth/network-request-failed') {
+          friendlyMessage = 'Network error. Please check your internet connection';
+        }
+
+        status.className = 'status error show';
+        status.textContent = friendlyMessage;
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>
