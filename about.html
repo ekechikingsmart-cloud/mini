@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn about ApexVault, our mission, values and approach to financial confidence.">
+<title>About Us | ApexVault</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0a0e1a;
+    --panel: #112240;
+    --accent: #64ffda;
+    --blue: #00a8e8;
+    --white: #f5f8ff;
+    --muted: #a5b1cc;
+    --border: rgba(136,146,176,.2);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,16,31,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    transition: .3s;
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 23px;
+    font-weight: 900;
+    color: white;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #c6d0e5;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent);
+}
+
+.nav-btn {
+    background: linear-gradient(100deg,var(--accent),var(--blue));
+    color: #06131d;
+    border: none;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+}
+
+/* HERO */
+
+.hero {
+    padding: 165px 25px 105px;
+    background:
+        radial-gradient(circle at 85% 15%,rgba(0,168,232,.19),transparent 32%),
+        radial-gradient(circle at 10% 85%,rgba(100,255,218,.12),transparent 35%),
+        linear-gradient(135deg,#08101f,#0d1b32,#091426);
+    border-bottom: 1px solid var(--border);
+}
+
+.container {
+    max-width: 1120px;
+    margin: auto;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 10px 16px;
+    color: var(--accent);
+    background: rgba(100,255,218,.07);
+    border: 1px solid rgba(100,255,218,.25);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 800px;
+    margin: 25px 0 20px;
+    font-family: 'Montserrat',sans-serif;
+    font-size: clamp(40px,6vw,75px);
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,var(--accent),var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 680px;
+    color: #b8c5df;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 23px;
+    border-radius: 9px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: linear-gradient(100deg,var(--accent),var(--blue));
+    color: #06131d;
+}
+
+.btn-secondary {
+    border: 1px solid rgba(200,220,255,.25);
+    color: white;
+    background: rgba(255,255,255,.04);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 85px 25px;
+}
+
+.section-alt {
+    background: linear-gradient(180deg,rgba(17,34,64,.55),rgba(10,14,26,.35));
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.kicker {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    margin: 14px 0;
+    font-family: 'Montserrat',sans-serif;
+    font-size: clamp(28px,4vw,45px);
+    font-weight: 800;
+    color: white;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* STORY */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 28px;
+}
+
+.story-card,
+.highlight-card,
+.value-card,
+.principle-card {
+    background: linear-gradient(145deg,#112240,#0c172b);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.16);
+}
+
+.story-card,
+.highlight-card {
+    padding: 35px;
+}
+
+.story-card h3,
+.highlight-card h3 {
+    margin: 15px 0;
+    font-family: 'Montserrat',sans-serif;
+    font-size: 23px;
+}
+
+.story-card p,
+.highlight-card p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 14px;
+}
+
+.highlight-card i {
+    color: var(--accent);
+    font-size: 32px;
+}
+
+/* VALUES */
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.value-card {
+    padding: 30px;
+    transition: .3s;
+}
+
+.value-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(100,255,218,.5);
+}
+
+.value-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: var(--accent);
+    background: rgba(100,255,218,.09);
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.value-card h3 {
+    font-family: 'Montserrat',sans-serif;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.value-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* PRINCIPLES */
+
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.principle-card {
+    display: flex;
+    gap: 18px;
+    padding: 25px;
+}
+
+.principle-card i {
+    color: var(--accent);
+    font-size: 21px;
+    margin-top: 4px;
+}
+
+.principle-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.principle-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.cta {
+    padding: 80px 25px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 0%,rgba(0,168,232,.18),transparent 55%),
+        #0b1528;
+    border-top: 1px solid var(--border);
+}
+
+.cta h2 {
+    font-family: 'Montserrat',sans-serif;
+    font-size: clamp(28px,4vw,42px);
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+/* DISCLAIMER */
+
+.disclaimer {
+    max-width: 1120px;
+    margin: 0 auto 45px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: #9eabc5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #070c17;
+    border-top: 1px solid var(--border);
+    padding: 55px 25px 20px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer-brand p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 15px;
+    max-width: 290px;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 18px;
+}
+
+.footer-col a {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 13px;
+    transition: .3s;
+}
+
+.footer-col a:hover {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: #8290a9;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #0b1528;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .footer-inner {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .hero {
+        padding: 135px 20px 75px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 65px 18px;
+    }
+
+    .values-grid,
+    .principles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-card,
+    .highlight-card {
+        padding: 25px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+    }
+
+    .disclaimer {
+        width: calc(100% - 36px);
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,*::before,*::after {
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="logo">🔥 Apex<span>Vault</span></a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <button class="nav-btn" onclick="location.href='login.html'">Login</button>
+
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <span class="eyebrow">
+            <i class="fa-solid fa-compass"></i> About ApexVault
+        </span>
+
+        <h1>
+            A clearer approach to
+            <span>building financial confidence.</span>
+        </h1>
+
+        <p>
+            ApexVault brings investment tools, useful information and a
+            more organised digital experience together, helping people
+            explore financial opportunities with greater clarity.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="services.html" class="btn btn-primary">
+                Explore Our Services
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="contact.html" class="btn btn-secondary">
+                Talk to Our Team
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="section">
+    <div class="container story-grid">
+
+        <div class="story-card">
+            <span class="kicker">Who We Are</span>
+
+            <h3>Built Around Informed Decisions.</h3>
+
+            <p>
+                At ApexVault, our focus is on making the investment
+                experience easier to understand and navigate.
+                We bring platform features and financial information
+                into one place so users can review their options
+                and make decisions that fit their own goals.
+            </p>
+
+            <p>
+                We believe confidence comes from understanding,
+                not from pressure or promises. That is why clear
+                information, thoughtful tools and responsible
+                decision-making belong at the centre of the experience.
+            </p>
+        </div>
+
+        <div class="highlight-card">
+            <i class="fa-solid fa-lightbulb"></i>
+
+            <h3>Our Purpose</h3>
+
+            <p>
+                To provide an accessible digital environment where
+                people can learn about available features, review
+                relevant information and approach financial decisions
+                with care.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- OUR VALUES -->
+<section class="section section-alt">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="kicker">What Guides Us</span>
+            <h2>The Principles Behind The Platform</h2>
+            <p>
+                Our approach is centred on clarity, responsibility
+                and a useful experience at every step.
+            </p>
+        </div>
+
+        <div class="values-grid">
+
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <h3>Clarity First</h3>
+                <p>
+                    We aim to present platform information in a
+                    straightforward way, so users can understand
+                    what they are reviewing.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>Responsible Choices</h3>
+                <p>
+                    We encourage users to consider risks, ask questions
+                    and make decisions based on their own research
+                    and circumstances.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <h3>User Focus</h3>
+                <p>
+                    We work to make the platform straightforward
+                    to navigate, with useful information and
+                    accessible support channels.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- OUR COMMITMENT -->
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="kicker">Our Commitment</span>
+            <h2>A Thoughtful Experience, Not Unrealistic Promises</h2>
+            <p>
+                Financial decisions deserve care. These are the
+                standards we want every visitor to keep in mind.
+            </p>
+        </div>
+
+        <div class="principles-grid">
+
+            <div class="principle-card">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <h3>Understand Before Participating</h3>
+                    <p>
+                        Review relevant information, terms and risks
+                        before using any investment-related service.
+                    </p>
+                </div>
+            </div>
+
+            <div class="principle-card">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <div>
+                    <h3>No Guaranteed Outcomes</h3>
+                    <p>
+                        Investment values can rise or fall.
+                        Past performance does not guarantee future results.
+                    </p>
+                </div>
+            </div>
+
+            <div class="principle-card">
+                <i class="fa-solid fa-comments"></i>
+                <div>
+                    <h3>Ask Questions</h3>
+                    <p>
+                        If something is unclear, contact the team
+                        through the published support channels.
+                    </p>
+                </div>
+            </div>
+
+            <div class="principle-card">
+                <i class="fa-solid fa-book-open"></i>
+                <div>
+                    <h3>Make Informed Decisions</h3>
+                    <p>
+                        Consider independent research and,
+                        where appropriate, advice from a qualified
+                        financial professional.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+    <div class="container">
+
+        <span class="kicker">Continue Exploring</span>
+
+        <h2>Want to Learn More About ApexVault?</h2>
+
+        <p>
+            Explore the platform or get in touch with the team
+            if you need more information.
+        </p>
+
+        <div class="hero-buttons" style="justify-content:center;">
+            <a href="services.html" class="btn btn-primary">
+                View Services
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="contact.html" class="btn btn-secondary">
+                Contact Us
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+    <strong>Important Information:</strong>
+    This page is for general informational purposes only and does
+    not constitute financial, investment, legal or tax advice,
+    or an offer to buy or sell any financial product.
+    Investments involve risk, including possible loss of capital.
+    Review all applicable terms and disclosures before making
+    a decision.
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+            <a href="index.html" class="logo">🔥 Apex<span>Vault</span></a>
+
+            <p>
+                Empowering investors with intelligent tools,
+                useful information and a clear digital experience.
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="career.html">Careers</a>
+            <a href="press.html">Press</a>
+            <a href="blog.html">Blog</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="contact.html">Help Center</a>
+            <a href="market.html">Market Data</a>
+            <a href="api.html">API Docs</a>
+            <a href="security.html">Security</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="cookie.html">Cookie Policy</a>
+            <a href="disclosure.html">Disclosures</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 ApexVault. All rights reserved.
+        Investment products involve risk.
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    const navLinks = document.getElementById('navLinks');
+    const menuIcon = document.querySelector('.menu-toggle i');
+
+    navLinks.classList.toggle('open');
+
+    if (navLinks.classList.contains('open')) {
+        menuIcon.classList.replace('fa-bars', 'fa-xmark');
+    } else {
+        menuIcon.classList.replace('fa-xmark', 'fa-bars');
+    }
+}
+
+// Close mobile menu after selecting a page.
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+
+        const icon = document.querySelector('.menu-toggle i');
+        icon.classList.replace('fa-xmark', 'fa-bars');
+    });
+});
+</script>
+
+</body>
+</html>
